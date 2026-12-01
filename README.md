@@ -387,7 +387,7 @@ Store `OPENROUTER_API_KEY` in **Repository settings â†’ Secrets and variables â†
         with:
           github-token: ${{ github.token }}
           openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
-          model: openrouter/auto
+          model: openrouter/free
           fail-on: high
 ```
 
@@ -588,7 +588,7 @@ See [`docs/RULES.md`](docs/RULES.md) for policy guidance.
 |---|---|---|
 | `github-token` | empty | Posts/updates the PR summary comment |
 | `openrouter-api-key` | empty | Enables AI-assisted second pass |
-| `model` | `openrouter/auto` | OpenRouter model slug |
+| `model` | `openrouter/free` | Free-only OpenRouter model slug |
 | `fail-on` | `critical` | `critical`, `high`, `medium`, `low`, `none` |
 | `comment` | `true` | Post/update a PR comment |
 | `max-files` | `120` | Maximum text files selected for scanning |
@@ -798,3 +798,7 @@ An opt-in [CodeQL source-to-sink evidence importer and tenant-scoped organizatio
 ## DevShield website: Cloudflare deployment candidate
 
 The public homepage, browser-local indicator preview, and Cloudflare build configuration are proposed in [Cloudflare build recovery](docs/CLOUDFLARE-BUILD-RECOVERY.md). Both a repository-root `wrangler.jsonc` and a `cloudflare-deploy/wrangler.json` are provided for the corresponding Cloudflare build root. The website does not expose paid or hosted code-scanning APIs, and editing the repository does not automatically update an already deployed Worker. Review the current Worker and test a preview before any production promotion.
+
+
+### Free-only optional AI review
+The Action accepts `openrouter/free` or a model ID ending in `:free`; other IDs skip AI and retain deterministic scanning. Requests cap prompt and completion prices at zero, disable provider fallback, block redirects and time out after 30 seconds. Nonzero or invalid reported costs discard the advisory result. This is a source-level safeguard, not a guarantee of account-wide free usage; pin the updated Action revision after validation. Provider availability and quotas apply.

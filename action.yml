@@ -11,9 +11,9 @@ inputs:
     required: false
     default: ''
   model:
-    description: 'OpenRouter model slug.'
+    description: 'Free OpenRouter model slug; paid models are skipped.'
     required: false
-    default: 'openrouter/auto'
+    default: 'openrouter/free'
   fail-on:
     description: 'Fail at or above: critical, high, medium, low, none.'
     required: false
