@@ -162,6 +162,14 @@ inputs:
     description: 'When api-trust=enforce, fail at or above: critical, high, medium, low, none.'
     required: false
     default: 'high'
+  vibe-shield:
+    description: 'Vibe-Coded App Shield mode: off, advisory, or enforce. Advisory reports open databases, public storage, ownership gaps, client-trusted pricing, uncapped AI spend and unresolved dependencies without failing CI.'
+    required: false
+    default: 'advisory'
+  vibe-shield-fail-on:
+    description: 'When vibe-shield=enforce, fail at or above: critical, high, medium, low, none.'
+    required: false
+    default: 'high'
   runtime-guard:
     description: 'Runtime Guard mode: off or probe. Probe sends controlled, non-destructive attack-shaped markers to an explicitly configured preview/staging URL.'
     required: false
@@ -268,6 +276,24 @@ outputs:
   api-trust-sarif-file:
     description: 'Path to the API & Agent Trust Shield SARIF report.'
     value: ${{ steps.api-trust.outputs.api-trust-sarif-file }}
+  vibe-shield-state:
+    description: 'Vibe-Coded App Shield state: disabled, clean, findings, or blocked.'
+    value: ${{ steps.vibe-shield.outputs.vibe-shield-state }}
+  vibe-shield-findings:
+    description: 'Total Vibe-Coded App Shield findings.'
+    value: ${{ steps.vibe-shield.outputs.vibe-shield-findings }}
+  vibe-shield-critical:
+    description: 'Critical Vibe-Coded App Shield findings.'
+    value: ${{ steps.vibe-shield.outputs.vibe-shield-critical }}
+  vibe-shield-high:
+    description: 'High Vibe-Coded App Shield findings.'
+    value: ${{ steps.vibe-shield.outputs.vibe-shield-high }}
+  vibe-shield-report-file:
+    description: 'Path to the Vibe-Coded App Shield JSON report.'
+    value: ${{ steps.vibe-shield.outputs.vibe-shield-report-file }}
+  vibe-shield-sarif-file:
+    description: 'Path to the Vibe-Coded App Shield SARIF report.'
+    value: ${{ steps.vibe-shield.outputs.vibe-shield-sarif-file }}
   risk-score:
     description: 'Risk score from 0 to 100 for findings that participate in the merge gate.'
     value: ${{ steps.devshield.outputs.risk-score }}
@@ -559,6 +585,16 @@ runs:
         INPUT_MAX_FILE_BYTES: ${{ inputs.max-file-bytes }}
         INPUT_REPORT_DIR: ${{ inputs.report-dir }}
       run: node "$GITHUB_ACTION_PATH/bin/api-trust.mjs" --repository
+    - id: vibe-shield
+      if: ${{ inputs.vibe-shield != 'off' }}
+      shell: bash
+      env:
+        INPUT_VIBE_SHIELD: ${{ inputs.vibe-shield }}
+        INPUT_VIBE_SHIELD_FAIL_ON: ${{ inputs.vibe-shield-fail-on }}
+        INPUT_MAX_FILES: ${{ inputs.max-files }}
+        INPUT_MAX_FILE_BYTES: ${{ inputs.max-file-bytes }}
+        INPUT_REPORT_DIR: ${{ inputs.report-dir }}
+      run: node "$GITHUB_ACTION_PATH/bin/vibe-shield.mjs" --repository
     - id: runtime-guard
       if: ${{ inputs.runtime-guard != 'off' }}
       shell: bash

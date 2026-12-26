@@ -19,6 +19,8 @@ node --test "$ACTION_ROOT/test/runtime-guard.test.mjs"
 node --test "$ACTION_ROOT/test/mcp-config-audit.test.mjs"
 node --test "$ACTION_ROOT/test/legal-compliance.test.mjs"
 node --test "$ACTION_ROOT/test/api-agent-trust.test.mjs"
+node --test "$ACTION_ROOT/test/vibe-app-shield.test.mjs"
+node --check "$ACTION_ROOT/bin/vibe-shield.mjs"
 node --test "$ACTION_ROOT/test/reachability-evidence.test.mjs"
 node --check "$ACTION_ROOT/bin/reachability.mjs"
 node --test "$ACTION_ROOT/test/runtime-waf.test.mjs"
@@ -656,4 +658,4 @@ if [[ "$(assert_output "$REPO11/out.txt" legal-compliance-high)" -lt 1 ]]; then
   exit 1
 fi
 
-echo "DevShield v3.2 Unified Assurance smoke tests passed."
+echo "DevShield v3.3 Unified Assurance smoke tests passed."

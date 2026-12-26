@@ -14,8 +14,9 @@ It runs without an AI key. Teams can optionally add OpenRouter for a second-pass
 
 DevShield is built around one question: **does this change make the repository meaningfully riskier?**
 
-Version 3.2 extends the embedded Runtime WAF into a WAAP (Web Application & API Protection) edge layer while preserving the v3.0 API & Agent Trust Shield and the existing security control plane:
+Version 3.3 adds the Vibe-Coded App Shield for AI-assisted applications, on top of the v3.2 WAAP edge layer, the v3.0 API & Agent Trust Shield and the existing security control plane:
 
+- **Vibe-Coded App Shield (v3.3)** — the gaps that most often ship in AI-assisted apps: row level security disabled or absent, permissive `USING (true)` policies, service-role keys reachable from the browser, public storage buckets and world-readable upload ACLs, records read or deleted by a client-supplied id with no owner predicate, mass assignment, payment amounts and discounts trusted from the request body, model endpoints with no token cap, authentication or rate limit, and dependencies no lockfile ever resolved. Advisory by default. See [Vibe-Coded App Shield](docs/VIBE-APP-SHIELD.md).
 - **WAAP (v3.2)** — Web Application & API Protection with API discovery, OpenAPI-derived contracts, JSON schema enforcement, parameter-pollution controls, GraphQL limits, authentication-abuse protection, API-version rules, response secret-leak inspection, and persistent endpoint inventory. See [WAAP](runtime-waf/WAAP.md).
 - **Runtime WAF (v3.1)** — deployable edge enforcement with observe/block modes, request scoring, injection/traversal signals, origin allowlists, route auth/method policies, request-size controls, rate limiting, HMAC webhook verification, privacy-safe logs, and origin-bypass protection. See [Runtime WAF](runtime-waf/README.md).
 - **API & Agent Trust Shield (v3.0)** — detects credentialed wildcard CORS, browser-exposed secrets, weak JWT patterns, unsigned webhooks, admin-route authorization gaps, user-controlled outbound requests, missing idempotency signals, wildcard agent authority, disabled human approval, and model-output-to-shell execution. It is advisory by default with explicit enforcement.
@@ -80,6 +81,8 @@ jobs:
 The default `changed-lines` scope keeps reviews focused on risk introduced by the current change.
 
 Run the v3 API/agent trust pass locally with `npm run api-trust`, or enforce it in CI with `api-trust: enforce` and `api-trust-fail-on: high`. See [API & Agent Trust Shield](docs/API_AGENT_TRUST_SHIELD.md).
+
+Run the v3.3 vibe-coded application pass locally with `npm run vibe-shield`, or gate it in CI with `vibe-shield: enforce` and `vibe-shield-fail-on: high`. It is advisory by default, so adding the shield does not change the result of an existing pipeline until you opt in. See [Vibe-Coded App Shield](docs/VIBE-APP-SHIELD.md).
 
 Generate a WAAP route policy from an OpenAPI 3.x JSON document with:
 
