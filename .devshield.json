@@ -3,7 +3,8 @@
   "scanScope": "changed-lines",
   "excludePaths": [
     "test/**",
-    "src/rules.mjs"
+    "src/rules.mjs",
+    "src/vibe-app-shield.mjs"
   ],
   "ignoreRules": [],
   "ignoreCategories": [],
@@ -34,5 +35,7 @@
   "riskExceptionsFile": ".devshield-exceptions.json",
   "riskExceptionMaxDays": 90,
   "riskExceptionAllowCritical": false,
-  "legalComplianceMode": "advisory"
+  "legalComplianceMode": "advisory",
+  "vibeShieldMode": "advisory",
+  "vibeShieldFailOn": "high"
 }

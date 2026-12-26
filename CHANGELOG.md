@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.3.0] - 2026-12-26
+
+### Added
+- **Vibe-Coded App Shield** — a dependency-free static pass for the security gaps that most often ship in AI-assisted applications. Advisory by default; `vibe-shield: enforce` opts a repository into the merge gate.
+- Row level security checks: `vibe-rls-disabled`, `vibe-table-without-rls`, `vibe-rls-policy-allows-all`, and `vibe-service-role-in-client` for service-role credentials reachable from browser code.
+- Object storage exposure checks: `vibe-storage-bucket-public`, `vibe-storage-public-acl`, and `vibe-storage-public-url-sensitive` for permanent public URLs over identity or financial documents.
+- Ownership checks: `vibe-idor-unscoped-read`, `vibe-idor-unscoped-write`, and `vibe-mass-assignment` for records addressed by a client-supplied identifier with no owner or tenant predicate.
+- Payment integrity checks: `vibe-client-trusted-amount`, `vibe-order-total-from-client`, and `vibe-client-trusted-discount` for monetary values taken from the request instead of server-side pricing.
+- AI cost-control checks: `vibe-ai-call-no-token-cap`, `vibe-ai-route-unauthenticated`, and `vibe-ai-route-no-rate-limit`.
+- Offline slopsquatting detection: `vibe-dependency-unresolved`, `vibe-dependency-likely-hallucinated`, and `vibe-no-lockfile`, by reconciling `package.json` against committed npm, yarn or pnpm lockfiles. No registry call is made, so private dependency lists are never disclosed.
+- `devshield-vibe` binary, `npm run vibe-shield`, JSON/Markdown/SARIF reports, job-summary integration, and six new action outputs.
+- SQL dialect awareness: row level security findings require positive evidence of PostgreSQL, so SQLite (including Cloudflare D1), MySQL and SQL Server schemas are not reported.
+- 28 unit tests covering every rule, both negative cases and exclusions.
+
+### Changed
+- The Vibe-Coded App Shield honours `excludePaths` from `.devshield.json`, matching the main scan's policy surface.
+- `.devshield.json` gains `vibeShieldMode` and `vibeShieldFailOn`, and excludes `src/vibe-app-shield.mjs` from self-scanning for the same reason `src/rules.mjs` is excluded.
+
 ## [3.2.0] - 2026-10-04
 
 ### Added
